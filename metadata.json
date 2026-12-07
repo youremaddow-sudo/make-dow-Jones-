@@ -1,0 +1,6 @@
+{
+  "name": "Vxcoders — Mobile Apps, Websites & Digital Design Studio",
+  "description": "Vxcoders designs and builds mobile apps, websites, and custom digital systems for clients in Hargeisa, Mogadishu, Jigjiga, and beyond.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

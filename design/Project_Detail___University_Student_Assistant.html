@@ -1,0 +1,918 @@
+<!DOCTYPE html><html lang="en" dir="ltr" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Student Assistant — Vxcoders Case Study</title>
+  <meta name="description" content="Detailed case study for University Student Assistant designed and built by Vxcoders for universities in Hargeisa and Jigjiga.">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0ad3090054a13169===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'aurora-purple': '#7C3AED',
+        'aurora-blue': '#0EA5E9',
+        'aurora-teal': '#14B8A6',
+        'aurora-pink': '#EC4899',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#006591',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#39B8FD',
+        'light-on-secondary-container': '#004666',
+        'light-tertiary': '#005950',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007468',
+        'light-on-tertiary-container': '#75FCE8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A24',
+        'light-surface': '#FEF7FF',
+        'light-surface-dim': '#DFD7E6',
+        'light-surface-bright': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBFA',
+        'light-surface-container-high': '#EDE5F4',
+        'light-surface-container-highest': '#E8DFEE',
+        'light-on-surface': '#1D1A24',
+        'light-surface-variant': '#E9DEF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'light-inverse-surface': '#332F39',
+        'light-inverse-on-surface': '#F6EEFC',
+        'light-inverse-primary': '#D2BBFF',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#89CEFF',
+        'dark-on-secondary': '#00344D',
+        'dark-secondary-container': '#00A2E6',
+        'dark-on-secondary-container': '#00344E',
+        'dark-tertiary': '#4FDBC8',
+        'dark-on-tertiary': '#003731',
+        'dark-tertiary-container': '#007468',
+        'dark-on-tertiary-container': '#75FCE8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121B',
+        'dark-on-background': '#E8DFEE',
+        'dark-surface': '#15121B',
+        'dark-surface-dim': '#15121B',
+        'dark-surface-bright': '#3C3742',
+        'dark-surface-container-lowest': '#100D16',
+        'dark-surface-container-low': '#1D1A24',
+        'dark-surface-container': '#221E28',
+        'dark-surface-container-high': '#2C2833',
+        'dark-surface-container-highest': '#37333E',
+        'dark-on-surface': '#E8DFEE',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D8',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#E8DFEE',
+        'dark-inverse-on-surface': '#332F39',
+        'dark-inverse-primary': '#732EE4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '400ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Cairo:wght@400;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes aurora-drift-1 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(40px, -30px, 0) scale(1.07); }
+    }
+    @keyframes aurora-drift-2 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-36px, 32px, 0) scale(1.08); }
+    }
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .aurora-orb-1 { animation: aurora-drift-1 18s ease-in-out infinite; }
+    .aurora-orb-2 { animation: aurora-drift-2 22s ease-in-out infinite; }
+    .animated-gradient { background-size: 200% 200%; animation: gradient-shift 6s ease infinite; }
+
+    html[lang="ar"] body { font-family: 'Cairo', 'Instrument Sans', sans-serif; }
+    html[lang="am"] body { font-family: 'Noto Sans Ethiopic', 'Instrument Sans', sans-serif; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb-1, .aurora-orb-2, .animated-gradient { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-aurora-purple/30 overflow-x-hidden">
+
+  <!-- Ambient Aurora Mesh Background -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="aurora-orb-1 absolute -top-32 -start-24 w-96 h-96 md:w-[540px] md:h-[540px] rounded-full bg-aurora-purple/25 dark:bg-aurora-purple/30 blur-3xl"></div>
+    <div class="aurora-orb-2 absolute top-1/3 -end-24 w-80 h-80 md:w-[480px] md:h-[480px] rounded-full bg-aurora-blue/20 dark:bg-aurora-blue/25 blur-3xl"></div>
+    <div class="aurora-orb-1 absolute -bottom-24 start-1/3 w-80 h-80 md:w-[440px] md:h-[440px] rounded-full bg-aurora-teal/20 dark:bg-aurora-teal/20 blur-3xl"></div>
+  </div>
+
+  <!-- Contextual Detail Header -->
+  <header class="sticky top-0 z-50 w-full px-4 sm:px-6 pt-4">
+    <nav aria-label="Detail Navigation" class="max-w-7xl mx-auto px-4 sm:px-6 py-3 rounded-full bg-light-surface-container-lowest/75 dark:bg-dark-surface-container/70 backdrop-blur-xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-lg shadow-aurora-purple/10 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../vxcoders-portfolio/VxcodersPortfolio.html#work" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/80 border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface hover:border-aurora-blue/60 font-label text-label-sm transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span data-i18n="backToWork" data-design-text-token="label-sm">Back to Our Work</span>
+        </a>
+        <span class="hidden sm:inline font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-i18n="appTitle" data-design-text-token="title-md">University Student Assistant</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Language Switcher -->
+        <div role="group" aria-label="Language switcher" class="flex items-center p-1 rounded-full bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/80 border border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+          <button type="button" data-lang-btn="en" class="px-2.5 py-1 rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change" data-design-text-token="label-sm">EN</button>
+          <button type="button" data-lang-btn="ar" class="px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">AR</button>
+          <button type="button" data-lang-btn="so" class="px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">SO</button>
+          <button type="button" data-lang-btn="am" class="px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">AM</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark and light mode" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container/70 dark:bg-dark-surface-container/70 backdrop-blur-xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface hover:border-aurora-purple/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aurora-blue transition-colors duration-state-change ease-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-[20px]">light_mode</span>
+        </button>
+
+        <!-- Contextual Primary Action -->
+        <a href="../vxcoders-portfolio/VxcodersPortfolio.html#request" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden md:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-light-primary via-light-primary-container to-light-secondary animated-gradient text-light-on-primary font-label text-label-lg shadow-lg shadow-aurora-purple/25 hover:shadow-aurora-purple/45 transition-shadow">
+          <span data-i18n="ctaSimilar" data-design-text-token="label-lg">Request Similar App</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-14 py-10 md:py-14">
+
+    <!-- CASE STUDY APP SWITCHER -->
+    <div role="tablist" aria-label="Switch application case study" class="flex flex-wrap items-center gap-2 p-2 rounded-full bg-light-surface-container/75 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50 self-start">
+      <button role="tab" type="button" data-app-tab="student" aria-selected="true" class="app-switch-tab px-4 py-2 rounded-full bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary font-label text-label-sm transition-colors">
+        <span data-i18n="appTabStudent" data-design-text-token="label-sm">Student Assistant</span>
+      </button>
+      <button role="tab" type="button" data-app-tab="fitness" aria-selected="false" class="app-switch-tab px-4 py-2 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors">
+        <span data-i18n="appTabFitness" data-design-text-token="label-sm">Gym Assistant</span>
+      </button>
+      <button role="tab" type="button" data-app-tab="business" aria-selected="false" class="app-switch-tab px-4 py-2 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors">
+        <span data-i18n="appTabBusiness" data-design-text-token="label-sm">Attendance App</span>
+      </button>
+      <button role="tab" type="button" data-app-tab="hospitality" aria-selected="false" class="app-switch-tab px-4 py-2 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors">
+        <span data-i18n="appTabHospitality" data-design-text-token="label-sm">Hotel &amp; Cafe Menu</span>
+      </button>
+    </div>
+
+    <!-- 1. DETAIL HERO & KEY ATTRIBUTES -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 flex flex-col items-start gap-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-aurora-blue/15 border border-aurora-blue/35 text-light-secondary dark:text-dark-secondary">
+          <span id="detail-badge-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+          <span id="detail-badge-text" class="font-label text-label-sm" data-design-text-token="label-sm">Student · Mobile Application</span>
+        </div>
+
+        <h1 id="detail-title" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+          University Student Assistant
+        </h1>
+
+        <p id="detail-summary" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+          A fast, offline-first pocket companion built for university students in Hargeisa and Jigjiga—unifying class timetables, GPA calculation, exam countdowns, and official campus notices.
+        </p>
+
+        <!-- 4 Key Attributes -->
+        <div class="w-full grid grid-cols-2 gap-3 pt-2">
+          <div class="p-4 rounded-md bg-light-surface-container-low/75 dark:bg-dark-surface-container/65 backdrop-blur-xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+            <p data-i18n="attrPlatformLabel" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Platform</p>
+            <p id="detail-platform" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-1" data-design-text-token="title-md">iOS &amp; Android</p>
+          </div>
+          <div class="p-4 rounded-md bg-light-surface-container-low/75 dark:bg-dark-surface-container/65 backdrop-blur-xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+            <p data-i18n="attrCitiesLabel" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Cities</p>
+            <p id="detail-cities" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-1" data-design-text-token="title-md">Hargeisa · Jigjiga</p>
+          </div>
+          <div class="p-4 rounded-md bg-light-surface-container-low/75 dark:bg-dark-surface-container/65 backdrop-blur-xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+            <p data-i18n="attrTimelineLabel" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Timeline</p>
+            <p id="detail-timeline" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-1" data-design-text-token="title-md">6 Weeks</p>
+          </div>
+          <div class="p-4 rounded-md bg-light-surface-container-low/75 dark:bg-dark-surface-container/65 backdrop-blur-xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+            <p data-i18n="attrStatusLabel" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Status</p>
+            <p id="detail-status" class="font-title text-title-md text-light-tertiary dark:text-dark-tertiary mt-1" data-design-text-token="title-md">Live</p>
+          </div>
+        </div>
+
+        <!-- Key Actions Row -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../vxcoders-portfolio/VxcodersPortfolio.html#request" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-light-primary via-light-primary-container to-light-secondary animated-gradient text-light-on-primary font-label text-label-lg shadow-xl shadow-aurora-purple/30 hover:shadow-aurora-purple/50 hover:-translate-y-0.5 transition-transform transition-shadow duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span>
+            <span data-i18n="ctaSimilar" data-design-text-token="label-lg">Request Similar App</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="https://wa.me/252630000000" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-light-surface-container/70 dark:bg-dark-surface-container/65 backdrop-blur-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:border-aurora-teal/60 hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            <span data-i18n="ctaWhatsapp" data-design-text-token="label-lg">Ask on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Screen Preview Switcher -->
+      <div class="lg:col-span-5 flex flex-col items-center gap-5">
+        <!-- Preview Tabs -->
+        <div role="tablist" aria-label="App screen previews" class="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-light-surface-container/75 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+          <button role="tab" type="button" data-preview="timetable" aria-selected="true" class="preview-tab px-4 py-1.5 rounded-full bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary font-label text-label-sm">
+            <span id="preview-tab-1" data-i18n="tabTimetable" data-design-text-token="label-sm">Timetable</span>
+          </button>
+          <button role="tab" type="button" data-preview="gpa" aria-selected="false" class="preview-tab px-4 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+            <span id="preview-tab-2" data-i18n="tabGpa" data-design-text-token="label-sm">GPA</span>
+          </button>
+          <button role="tab" type="button" data-preview="exams" aria-selected="false" class="preview-tab px-4 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+            <span id="preview-tab-3" data-i18n="tabExams" data-design-text-token="label-sm">Exams</span>
+          </button>
+        </div>
+
+        <!-- Phone Frame -->
+        <div class="w-80 sm:w-96 rounded-xl p-3 bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-high/75 backdrop-blur-2xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-2xl shadow-aurora-blue/20">
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-lowest p-4 flex flex-col gap-4 border border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">09:41</span>
+              <div class="w-20 h-4 rounded-full bg-dark-surface-container-lowest dark:bg-dark-background border border-dark-outline-variant/40"></div>
+              <span class="material-symbols-outlined text-[16px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">wifi</span>
+            </div>
+
+            <!-- Panel 1: Timetable -->
+            <div id="preview-timetable" role="tabpanel" class="preview-panel flex flex-col gap-3">
+              <div class="p-3.5 rounded-md bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary">
+                <p class="font-label text-label-sm opacity-90" data-i18n="todayLabel" data-design-text-token="label-sm">Today&#39;s Classes</p>
+                <p class="font-headline text-title-lg" data-design-text-token="title-lg">3 Lectures · Hall B</p>
+              </div>
+              <div class="p-3 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between">
+                <div>
+                  <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Software Engineering</p>
+                  <p class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">08:30 – 10:00 · Room 204</p>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">check_circle</span>
+              </div>
+              <div class="p-3 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between">
+                <div>
+                  <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Database Systems</p>
+                  <p class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">10:30 – 12:00 · Lab 3</p>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">schedule</span>
+              </div>
+            </div>
+
+            <!-- Panel 2: GPA -->
+            <div id="preview-gpa" role="tabpanel" class="preview-panel hidden flex flex-col gap-3">
+              <div class="p-4 rounded-md bg-gradient-to-r from-light-secondary to-light-tertiary text-light-on-primary flex items-center justify-between">
+                <div>
+                  <p class="font-label text-label-sm opacity-90" data-i18n="gpaLabel" data-design-text-token="label-sm">Cumulative GPA</p>
+                  <p class="font-display text-headline-lg tabular-nums" data-design-text-token="headline-lg">3.84</p>
+                </div>
+                <span class="material-symbols-outlined text-[32px]" aria-hidden="true">trending_up</span>
+              </div>
+              <div class="p-3 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Mobile App Design</span>
+                <span class="font-mono text-label-lg text-light-tertiary dark:text-dark-tertiary tabular-nums" data-design-text-token="label-lg">A (4.0)</span>
+              </div>
+              <div class="p-3 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Algorithms &amp; Data</span>
+                <span class="font-mono text-label-lg text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="label-lg">A- (3.7)</span>
+              </div>
+            </div>
+
+            <!-- Panel 3: Exams -->
+            <div id="preview-exams" role="tabpanel" class="preview-panel hidden flex flex-col gap-3">
+              <div class="p-3.5 rounded-md bg-gradient-to-r from-light-primary to-aurora-pink text-light-on-primary">
+                <p class="font-label text-label-sm opacity-90" data-i18n="examLabel" data-design-text-token="label-sm">Next Exam Alert</p>
+                <p class="font-headline text-title-lg" data-design-text-token="title-lg">4 Days Remaining</p>
+              </div>
+              <div class="p-3 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between">
+                <div>
+                  <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Computer Networks</p>
+                  <p class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Dec 11 · 09:00 AM</p>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-aurora-pink" aria-hidden="true">notifications_active</span>
+              </div>
+              <div class="p-3 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between">
+                <div>
+                  <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Operating Systems</p>
+                  <p class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Dec 14 · 09:00 AM</p>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">event</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KEY CAPABILITIES & TECH STACK -->
+    <section class="flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <h2 data-i18n="featuresHeading" class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-md">Key Capabilities</h2>
+        <p id="detail-features-sub" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+          Designed around daily student workflows with reliable offline access.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-6 rounded-lg bg-light-surface-container-low/75 dark:bg-dark-surface-container/65 backdrop-blur-xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-3">
+          <span class="w-11 h-11 rounded-md bg-aurora-blue/20 text-light-secondary dark:text-dark-secondary flex items-center justify-center">
+            <span id="detail-feat1-icon" class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+          </span>
+          <h3 id="detail-feat1-title" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Smart Timetables &amp; Offline Cache</h3>
+          <p id="detail-feat1-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Students view their weekly schedule, lecture halls, and room changes even without mobile data.</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-6 rounded-lg bg-light-surface-container-low/75 dark:bg-dark-surface-container/65 backdrop-blur-xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-3">
+          <span class="w-11 h-11 rounded-md bg-aurora-purple/20 text-light-primary dark:text-dark-primary flex items-center justify-center">
+            <span id="detail-feat2-icon" class="material-symbols-outlined text-[22px]" aria-hidden="true">calculate</span>
+          </span>
+          <h3 id="detail-feat2-title" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Instant GPA &amp; Credit Tracker</h3>
+          <p id="detail-feat2-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Simulate semester grades and monitor cumulative GPA across every academic year.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. IMPACT METRICS -->
+    <section class="p-8 rounded-xl bg-light-surface-container-low/75 dark:bg-dark-surface-container/65 backdrop-blur-xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="flex flex-col items-center gap-1">
+          <span id="detail-stat1-val" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="display-lg">4,200+</span>
+          <span id="detail-stat1-label" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Active Students</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <span id="detail-stat2-val" class="font-display text-display-lg-mobile md:text-display-lg text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="display-lg">99.8%</span>
+          <span id="detail-stat2-label" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Crash-Free Sessions</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <span id="detail-stat3-val" class="font-display text-display-lg-mobile md:text-display-lg text-light-tertiary dark:text-dark-tertiary tabular-nums" data-design-text-token="display-lg">4</span>
+          <span id="detail-stat3-label" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Supported Languages</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low/60 dark:bg-dark-surface-container-lowest/60 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <a href="../vxcoders-portfolio/VxcodersPortfolio.html#hero" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-sm bg-gradient-to-br from-light-primary via-aurora-blue to-aurora-pink animated-gradient flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code_blocks</span>
+        </span>
+        <span class="font-headline text-title-lg bg-gradient-to-r from-light-primary via-aurora-blue to-aurora-pink dark:from-dark-primary dark:via-aurora-blue dark:to-aurora-pink animated-gradient bg-clip-text text-transparent" data-design-text-token="title-lg">Vxcoders</span>
+      </a>
+      <p data-i18n="footerCopy" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">© 2026 Vxcoders. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const TRANSLATIONS = {
+      en: {
+        backToWork: "Back to Our Work",
+        ctaSimilar: "Request Similar App",
+        ctaWhatsapp: "Ask on WhatsApp",
+        appTabStudent: "Student Assistant",
+        appTabFitness: "Gym Assistant",
+        appTabBusiness: "Attendance App",
+        appTabHospitality: "Hotel & Cafe Menu",
+        attrPlatformLabel: "Platform",
+        attrCitiesLabel: "Cities",
+        attrTimelineLabel: "Timeline",
+        attrStatusLabel: "Status",
+        featuresHeading: "Key Capabilities",
+        footerCopy: "© 2026 Vxcoders. All rights reserved."
+      },
+      ar: {
+        backToWork: "العودة إلى أعمالنا",
+        ctaSimilar: "اطلب تطبيقاً مشابهاً",
+        ctaWhatsapp: "تواصل عبر واتساب",
+        appTabStudent: "مساعد الطالب",
+        appTabFitness: "مساعد النادي",
+        appTabBusiness: "الحضور والغياب",
+        appTabHospitality: "قائمة الفنادق",
+        attrPlatformLabel: "المنصة",
+        attrCitiesLabel: "المدن",
+        attrTimelineLabel: "المدة",
+        attrStatusLabel: "الحالة",
+        featuresHeading: "المزايا الرئيسية",
+        footerCopy: "© 2026 Vxcoders. جميع الحقوق محفوظة."
+      },
+      so: {
+        backToWork: "Ku Noqo Shaqadeenna",
+        ctaSimilar: "Codso App Kan oo Kale ah",
+        ctaWhatsapp: "Nagala Soo Xiriir WhatsApp",
+        appTabStudent: "Ardayga Jaamacadda",
+        appTabFitness: "Caawiyaha Gym",
+        appTabBusiness: "Imaanshaha & Maqnaanshaha",
+        appTabHospitality: "Liiska Hoteelka",
+        attrPlatformLabel: "Nooca",
+        attrCitiesLabel: "Magaalooyinka",
+        attrTimelineLabel: "Waqtiga",
+        attrStatusLabel: "Xaaladda",
+        featuresHeading: "Astaamaha Muhiimka ah",
+        footerCopy: "© 2026 Vxcoders. Xuquuqda oo dhan way xifdisan tahay."
+      },
+      am: {
+        backToWork: "ወደ ስራዎቻችን ተመለስ",
+        ctaSimilar: "ተመሳሳይ መተግበሪያ ይዘዙ",
+        ctaWhatsapp: "በWhatsApp ይጠይቁ",
+        appTabStudent: "የተማሪ ረዳት",
+        appTabFitness: "የጂም ረዳት",
+        appTabBusiness: "የመገኘት መተግበሪያ",
+        appTabHospitality: "የሆቴል ሜኑ",
+        attrPlatformLabel: "መድረክ",
+        attrCitiesLabel: "ከተሞች",
+        attrTimelineLabel: "ጊዜ",
+        attrStatusLabel: "ሁኔታ",
+        featuresHeading: "ዋና ዋና ባህሪያት",
+        footerCopy: "© 2026 Vxcoders. መብቱ በህግ የተጠበቀ ነው።"
+      }
+    };
+
+    const APPS_DATA = {
+      student: {
+        icon: "school",
+        feat1Icon: "calendar_month",
+        feat2Icon: "calculate",
+        platform: "iOS & Android",
+        cities: "Hargeisa · Jigjiga",
+        stat1Val: "4,200+",
+        stat2Val: "99.8%",
+        stat3Val: "4",
+        en: {
+          badge: "Student · Mobile Application",
+          title: "University Student Assistant",
+          summary: "A fast, offline-first pocket companion built for university students in Hargeisa and Jigjiga—unifying class timetables, GPA calculation, exam countdowns, and official campus notices.",
+          timeline: "6 Weeks",
+          status: "Live",
+          featuresSub: "Designed around daily student workflows with reliable offline access.",
+          feat1Title: "Smart Timetables & Offline Cache",
+          feat1Desc: "Students view their weekly schedule, lecture halls, and room changes even without mobile data.",
+          feat2Title: "Instant GPA & Credit Tracker",
+          feat2Desc: "Simulate semester grades and monitor cumulative GPA across every academic year.",
+          stat1Label: "Active Students",
+          stat2Label: "Crash-Free Sessions",
+          stat3Label: "Languages (SO · AM · AR · EN)"
+        },
+        ar: {
+          badge: "الطلاب · تطبيق هاتف",
+          title: "مساعد الطالب الجامعي",
+          summary: "رفيق جامعي سريع يعمل دون اتصال بالإنترنت لطلاب الجامعات في هرجيسا وجيجيغا—يجمع الجداول وحساب المعدل وتنبيهات الامتحانات.",
+          timeline: "6 أسابيع",
+          status: "متاح",
+          featuresSub: "مصمم لروتين الطالب اليومي مع عمل موثوق دون إنترنت.",
+          feat1Title: "جداول ذكية ووضع دون اتصال",
+          feat1Desc: "يعرض الطلاب جدولهم الأسبوعي والقاعات وتغييراتها حتى بدون اتصال بالبيانات.",
+          feat2Title: "حاسبة المعدل الفورية",
+          feat2Desc: "محاكاة درجات الفصل ومتابعة المعدل التراكمي عبر جميع السنوات الدراسية.",
+          stat1Label: "طالب نشط",
+          stat2Label: "استقرار التشغيل",
+          stat3Label: "لغات (صومالية · أمهرية · عربية · إنجليزية)"
+        },
+        so: {
+          badge: "Arday · App Mobilka",
+          title: "Caawiyaha Ardayga Jaamacadda",
+          summary: "App degdeg ah oo offline ku shaqeeya oo loogu talagalay ardayda jaamacadaha Hargeysa iyo Jigjiga—jadwalka, GPA, iyo ogeysiisyada imtixaanka.",
+          timeline: "6 Toddobaad",
+          status: "Shaqaynaya",
+          featuresSub: "Waxaa loo naqshadeeyay hawlaha maalinlaha ah ee ardayga.",
+          feat1Title: "Jadwal Casri ah & Offline",
+          feat1Desc: "Ardaydu waxay arkaan jadwalkooda iyo hoolalka xitaa haddii internetku maqan yahay.",
+          feat2Title: "Xisaabiyaha GPA-ga",
+          feat2Desc: "Xisaabi darajooyinka simistarka oo la soco horumarkaaga sanad walba.",
+          stat1Label: "Arday Isticmaasha",
+          stat2Label: "Degganaansho",
+          stat3Label: "Luqadood (SO · AM · AR · EN)"
+        },
+        am: {
+          badge: "ተማሪ · የሞባይል መተግበሪያ",
+          title: "የዩኒቨርሲቲ ተማሪ ረዳት",
+          summary: "በሀርጌሳ እና ጅግጅጋ ለሚገኙ የዩኒቨርሲቲ ተማሪዎች የተሰራ ፈጣን መተግበሪያ—የትምህርት ሰዓት፣ GPA እና የፈተና ማስታወሻዎችን ያካትታል።",
+          timeline: "6 ሳምንታት",
+          status: "በስራ ላይ",
+          featuresSub: "ለተማሪዎች የዕለት ተዕለት ፍላጎት የተዘጋጀ።",
+          feat1Title: "ብልህ የሰዓት ሰሌዳ እና Offline",
+          feat1Desc: "ተማሪዎች ኢንተርኔት ባይኖርም የሳምንቱን የትምህርት ሰዓት ማየት ይችላሉ።",
+          feat2Title: "ፈጣን የGPA መከታተያ",
+          feat2Desc: "የሴሚስተር ውጤቶችን በቀላሉ ያስሉ እና ይከታተሉ።",
+          stat1Label: "ንቁ ተማሪዎች",
+          stat2Label: "አስተማማኝነት",
+          stat3Label: "ቋንቋዎች (ሶማሊኛ · አማርኛ · አረብኛ · እንግሊዝኛ)"
+        }
+      },
+      fitness: {
+        icon: "fitness_center",
+        feat1Icon: "qr_code_scanner",
+        feat2Icon: "monitoring",
+        platform: "iOS & Android",
+        cities: "Hargeisa · Mogadishu",
+        stat1Val: "1,850+",
+        stat2Val: "99.5%",
+        stat3Val: "4",
+        en: {
+          badge: "Fitness · Member & Trainer App",
+          title: "Gym Assistant",
+          summary: "A complete fitness club companion enabling QR front-desk check-ins, automated membership renewal reminders, personalized workout plans, and trainer session scheduling.",
+          timeline: "5 Weeks",
+          status: "Live",
+          featuresSub: "Built for gym owners, coaches, and members to stay consistent every week.",
+          feat1Title: "QR Check-In & Membership Renewals",
+          feat1Desc: "Members scan at reception in seconds while managers track active plans and upcoming renewals.",
+          feat2Title: "Workout Logs & Body Progress",
+          feat2Desc: "Structured daily exercise routines, weight tracking, and personal trainer booking slots.",
+          stat1Label: "Active Members",
+          stat2Label: "Renewal Retention",
+          stat3Label: "Languages (SO · AM · AR · EN)"
+        },
+        ar: {
+          badge: "اللياقة · تطبيق الأندية الرياضية",
+          title: "مساعد النادي الرياضي",
+          summary: "تطبيق متكامل للأندية الرياضية يتيح تسجيل الدخول عبر رمز QR، وتنبيهات تجديد الاشتراك، وجداول التمارين المخصصة، وحجز المدربين.",
+          timeline: "5 أسابيع",
+          status: "متاح",
+          featuresSub: "مصمم لأصحاب الأندية والمدربين والمشتركين لمتابعة التقدم بسهولة.",
+          feat1Title: "تسجيل دخول QR وتجديد الاشتراكات",
+          feat1Desc: "يمسح المشترك الرمز عند الاستقبال في ثوانٍ مع متابعة فورية لحالة الاشتراك.",
+          feat2Title: "سجل التمارين وتقدم اللياقة",
+          feat2Desc: "خطط تمارين يومية منظمة، تتبع الوزن، وحجز جلسات المدرب الشخصي.",
+          stat1Label: "مشترك نشط",
+          stat2Label: "نسبة التجديد",
+          stat3Label: "لغات (صومالية · أمهرية · عربية · إنجليزية)"
+        },
+        so: {
+          badge: "Jimicsi · App-ka Xubnaha Gym-ka",
+          title: "Caawiyaha Jimicsiga (Gym)",
+          summary: "Nidaam dhameystiran oo gym-yada u fududeeya gelitaanka QR, xasuusinta cusboonaysiinta xubinnimada, qorshaha jimicsiga, iyo ballansashada tababaraha.",
+          timeline: "5 Toddobaad",
+          status: "Shaqaynaya",
+          featuresSub: "Loogu talagalay milkiilayaasha gym-ka, tababarayaasha, iyo xubnaha.",
+          feat1Title: "Gelitaanka QR & Cusboonaysiinta",
+          feat1Desc: "Xubnuhu waxay ku galaan QR ilbiriqsiyo gudahood iyadoo maamulku la socdo xubinnimada.",
+          feat2Title: "Qorshaha Jimicsiga & Horumarka",
+          feat2Desc: "Jadwalka jimicsiga maalinlaha ah, cabbirka miisaanka, iyo ballanta tababaraha.",
+          stat1Label: "Xubno Firfircoon",
+          stat2Label: "Dib-u-cusboonaysiin",
+          stat3Label: "Luqadood (SO · AM · AR · EN)"
+        },
+        am: {
+          badge: "ስፖርት · የጂም አባላት መተግበሪያ",
+          title: "የጂም ረዳት መተግበሪያ",
+          summary: "ለዘመናዊ የጂም ማዕከላት የተሰራ መተግበሪያ—በQR መግቢያ፣ የአባልነት እድሳት ማስታወሻ፣ የአካል ብቃት እቅድ እና የአሰልጣኝ ቀጠሮን ያካትታል።",
+          timeline: "5 ሳምንታት",
+          status: "በስራ ላይ",
+          featuresSub: "ለጂም ባለቤቶች፣ አሰልጣኞች እና አባላት የተዘጋጀ።",
+          feat1Title: "በQR መግቢያ እና የአባልነት እድሳት",
+          feat1Desc: "አባላት በሰከንዶች ውስጥ በQR ይገባሉ፤ አስተዳዳሪዎችም የአባልነት ጊዜን ይከታተላሉ።",
+          feat2Title: "የስፖርት እቅድ እና የእድገት ክትትል",
+          feat2Desc: "ዕለታዊ የልምምድ መርሃ ግብር፣ የክብደት መለኪያ እና የአሰልጣኝ ቀጠሮ።",
+          stat1Label: "ንቁ አባላት",
+          stat2Label: "የእድሳት መጠን",
+          stat3Label: "ቋንቋዎች (ሶማሊኛ · አማርኛ · አረብኛ · እንግሊዝኛ)"
+        }
+      },
+      business: {
+        icon: "fact_check",
+        feat1Icon: "how_to_reg",
+        feat2Icon: "summarize",
+        platform: "Mobile + Web Admin",
+        cities: "Hargeisa · Mogadishu · Jigjiga",
+        stat1Val: "12,000+",
+        stat2Val: "99.9%",
+        stat3Val: "4",
+        en: {
+          badge: "Business · HR & School Attendance",
+          title: "Attendance & Absence App",
+          summary: "A reliable staff and school attendance system replacing paper registers with one-tap check-ins, instant absence notifications to managers or parents, and automated monthly HR reports.",
+          timeline: "4 Weeks",
+          status: "Live",
+          featuresSub: "Trusted by schools, offices, and growing teams across the region.",
+          feat1Title: "One-Tap Check-In & Absence Alerts",
+          feat1Desc: "Record staff or classroom attendance in seconds and notify supervisors or parents immediately.",
+          feat2Title: "Leave Approvals & Monthly HR Reports",
+          feat2Desc: "Digital leave requests, shift summaries, and exportable payroll-ready attendance sheets.",
+          stat1Label: "Daily Check-Ins",
+          stat2Label: "Sync Reliability",
+          stat3Label: "Languages (SO · AM · AR · EN)"
+        },
+        ar: {
+          badge: "الأعمال · نظام الحضور للمدارس والشركات",
+          title: "تطبيق الحضور والغياب",
+          summary: "نظام حضور ذكي للموظفين والمدارس يستبدل السجلات الورقية بتسجيل حضور فوري، وتنبيهات غياب للمديرين وأولياء الأمور، وتقارير شهرية جاهزة.",
+          timeline: "4 أسابيع",
+          status: "متاح",
+          featuresSub: "معتمد لدى المدارس والشركات لتبسيط المتابعة اليومية.",
+          feat1Title: "تسجيل حضور فوري وتنبيهات الغياب",
+          feat1Desc: "توثيق حضور الموظفين أو الطلاب في ثوانٍ مع إرسال إشعار فوري عند الغياب.",
+          feat2Title: "طلبات الإجازة وتقارير الموارد البشرية",
+          feat2Desc: "اعتماد الإجازات إلكترونياً واستخراج تقارير شهرية جاهزة للرواتب.",
+          stat1Label: "عملية تسجيل يومية",
+          stat2Label: "دقة المزامنة",
+          stat3Label: "لغات (صومالية · أمهرية · عربية · إنجليزية)"
+        },
+        so: {
+          badge: "Ganacsi · Xaadirinta Shaqaalaha & Dugsiyada",
+          title: "App-ka Imaanshaha & Maqnaanshaha",
+          summary: "Nidaam casri ah oo beddela diiwaanka waraaqaha—xaadirin degdeg ah, ogeysiis maqnaansho oo toos u gaara maamulka ama waalidka, iyo warbixinno bille ah.",
+          timeline: "4 Toddobaad",
+          status: "Shaqaynaya",
+          featuresSub: "Waxaa adeegsada dugsiyada, xafiisyada, iyo shirkadaha gobolka.",
+          feat1Title: "Xaadirin Hal Taabasho ah & Ogeysiis",
+          feat1Desc: "Diiwaangeli imaanshaha shaqaalaha ama ardayda ilbiriqsiyo gudahood.",
+          feat2Title: "Codsiga Fasaxa & Warbixinta Bisha",
+          feat2Desc: "Maamul fasaxyada oo soo saar warbixinno diyaar u ah mushahar bixinta.",
+          stat1Label: "Xaadirin Maalinle ah",
+          stat2Label: "Hubnaanta Xogta",
+          stat3Label: "Luqadood (SO · AM · AR · EN)"
+        },
+        am: {
+          badge: "ንግድ · የሰራተኞች እና ትምህርት ቤት መገኘት",
+          title: "የመገኘት እና መቅረት መተግበሪያ",
+          summary: "የወረቀት መዝገብን የሚተካ ዘመናዊ የመገኘት ቁጥጥር—በአንድ ንክኪ መመዝገብ፣ ለአስተዳዳሪዎች ወይም ወላጆች ፈጣን ማሳወቂያ እና ወርሃዊ ሪፖርት ያቀርባል።",
+          timeline: "4 ሳምንታት",
+          status: "በስራ ላይ",
+          featuresSub: "በትምህርት ቤቶች እና በንግድ ድርጅቶች የተመረጠ።",
+          feat1Title: "ፈጣን መመዝገብ እና የመቅረት ማሳወቂያ",
+          feat1Desc: "የሰራተኞችን ወይም የተማሪዎችን መገኘት በሰከንዶች ይመዝግቡ።",
+          feat2Title: "የፈቃድ ጥያቄ እና ወርሃዊ ሪፖርት",
+          feat2Desc: "የፈቃድ ማረጋገጫ እና ለደመወዝ ዝግጁ የሆኑ ወርሃዊ ሪፖርቶችን ያውጡ።",
+          stat1Label: "ዕለታዊ ምዝገባዎች",
+          stat2Label: "ትክክለኛነት",
+          stat3Label: "ቋንቋዎች (ሶማሊኛ · አማርኛ · አረብኛ · እንግሊዝኛ)"
+        }
+      },
+      hospitality: {
+        icon: "restaurant_menu",
+        feat1Icon: "qr_code_2",
+        feat2Icon: "point_of_sale",
+        platform: "Web App + QR",
+        cities: "Mogadishu · Hargeisa · Jigjiga",
+        stat1Val: "45+",
+        stat2Val: "3x",
+        stat3Val: "4",
+        en: {
+          badge: "Hospitality · Cafes & Hotels",
+          title: "Digital Menu for Cafes & Hotels",
+          summary: "An elegant, zero-install QR digital menu and table ordering system for cafes, restaurants, and hotels—supporting instant price updates, dish photography, and 4-language guest browsing.",
+          timeline: "3 Weeks",
+          status: "Live",
+          featuresSub: "Crafted to elevate guest experience and eliminate costly menu reprints.",
+          feat1Title: "Instant QR Scan & 4-Language Menu",
+          feat1Desc: "Guests scan at the table and browse dishes in Somali, Amharic, Arabic, or English.",
+          feat2Title: "Live Price & Kitchen Order Sync",
+          feat2Desc: "Update prices, daily specials, or sold-out items in seconds from any phone.",
+          stat1Label: "Cafes & Hotels",
+          stat2Label: "Faster Table Turns",
+          stat3Label: "Languages (SO · AM · AR · EN)"
+        },
+        ar: {
+          badge: "الضيافة · المقاهي والفنادق",
+          title: "قائمة رقمية للمقاهي والفنادق",
+          summary: "قائمة طعام رقمية أنيقة عبر QR ونظام طلبات للطاولات للمقاهي والمطاعم والفنادق—تدعم تحديث الأسعار الفوري وصور الأطباق والتصفح بأربع لغات.",
+          timeline: "3 أسابيع",
+          status: "متاح",
+          featuresSub: "مصمم لرفع تجربة الضيوف وإلغاء تكاليف إعادة الطباعة.",
+          feat1Title: "مسح QR فوري بأربع لغات",
+          feat1Desc: "يمسح الضيف الرمز ويتصفح القائمة بالصومالية أو الأمهرية أو العربية أو الإنجليزية.",
+          feat2Title: "تحديث فوري للأسعار والأصناف",
+          feat2Desc: "تعديل الأسعار والعروض اليومية وحالة التوفر في ثوانٍ من أي هاتف.",
+          stat1Label: "مقهى وفندق",
+          stat2Label: "سرعة خدمة الطاولات",
+          stat3Label: "لغات (صومالية · أمهرية · عربية · إنجليزية)"
+        },
+        so: {
+          badge: "Martigelin · Maqaaxiyaha & Hoteellada",
+          title: "Liiska Dijitaalka ah ee Maqaaxiyaha & Hoteellada",
+          summary: "Liis QR ah oo qurux badan iyo nidaam dalabka miiska ah oo loogu talagalay maqaaxiyaha iyo hoteellada—qiime degdeg loo beddelo, sawirro, iyo 4 luqadood.",
+          timeline: "3 Toddobaad",
+          status: "Shaqaynaya",
+          featuresSub: "Waxaa loo sameeyay inuu kor u qaado adeegga martida.",
+          feat1Title: "Sawir QR Degdeg ah & 4 Luqadood",
+          feat1Desc: "Martidu waxay liiska ku akhristaan Soomaali, Amxaari, Carabi, ama Ingiriis.",
+          feat2Title: "Beddelidda Qiimaha & Dalabka Tooska ah",
+          feat2Desc: "Cusboonaysii qiimaha iyo cuntooyinka diyaarka ah ilbiriqsiyo gudahood.",
+          stat1Label: "Maqaaxi & Hoteel",
+          stat2Label: "Adeeg Degdeg ah",
+          stat3Label: "Luqadood (SO · AM · AR · EN)"
+        },
+        am: {
+          badge: "መስተንግዶ · ካፌዎች እና ሆቴሎች",
+          title: "ለካፌዎች እና ሆቴሎች ዲጂታል ሜኑ",
+          summary: "ለካፌዎች፣ ሬስቶራንቶች እና ሆቴሎች የተሰራ ዘመናዊ የQR ዲጂታል ሜኑ—ያለ መተግበሪያ መጫን በ4 ቋንቋዎች ይሰራል፤ የዋጋ ማስተካከያም በሰከንዶች ይከናወናል።",
+          timeline: "3 ሳምንታት",
+          status: "በስራ ላይ",
+          featuresSub: "የእንግዶችን አገልግሎት ለማሻሻል እና የህትመት ወጪን ለመቀነስ የተዘጋጀ።",
+          feat1Title: "ፈጣን የQR ሜኑ በ4 ቋንቋዎች",
+          feat1Desc: "እንግዶች በሶማሊኛ፣ አማርኛ፣ አረብኛ ወይም እንግሊዝኛ ሜኑውን ማየት ይችላሉ።",
+          feat2Title: "ቀጥታ የዋጋ እና የትዕዛዝ ማስተካከያ",
+          feat2Desc: "ዋጋዎችን እና የዕለቱን ልዩ ምግቦች ከማንኛውም ስልክ በሰከንዶች ያዘምኑ።",
+          stat1Label: "ካፌዎች እና ሆቴሎች",
+          stat2Label: "ፈጣን አገልግሎት",
+          stat3Label: "ቋንቋዎች (ሶማሊኛ · አማርኛ · አረብኛ · እንግሊዝኛ)"
+        }
+      }
+    };
+
+    let currentApp = 'student';
+    let currentLang = 'en';
+
+    function renderAppDetails() {
+      const app = APPS_DATA[currentApp] || APPS_DATA.student;
+      const copy = app[currentLang] || app.en;
+
+      document.getElementById('detail-badge-icon').textContent = app.icon;
+      document.getElementById('detail-badge-text').textContent = copy.badge;
+      document.getElementById('detail-title').textContent = copy.title;
+      document.getElementById('detail-summary').textContent = copy.summary;
+      document.getElementById('detail-platform').textContent = app.platform;
+      document.getElementById('detail-cities').textContent = app.cities;
+      document.getElementById('detail-timeline').textContent = copy.timeline;
+      document.getElementById('detail-status').textContent = copy.status;
+      document.getElementById('detail-features-sub').textContent = copy.featuresSub;
+      document.getElementById('detail-feat1-icon').textContent = app.feat1Icon;
+      document.getElementById('detail-feat1-title').textContent = copy.feat1Title;
+      document.getElementById('detail-feat1-desc').textContent = copy.feat1Desc;
+      document.getElementById('detail-feat2-icon').textContent = app.feat2Icon;
+      document.getElementById('detail-feat2-title').textContent = copy.feat2Title;
+      document.getElementById('detail-feat2-desc').textContent = copy.feat2Desc;
+      document.getElementById('detail-stat1-val').textContent = app.stat1Val;
+      document.getElementById('detail-stat1-label').textContent = copy.stat1Label;
+      document.getElementById('detail-stat2-val').textContent = app.stat2Val;
+      document.getElementById('detail-stat2-label').textContent = copy.stat2Label;
+      document.getElementById('detail-stat3-val').textContent = app.stat3Val;
+      document.getElementById('detail-stat3-label').textContent = copy.stat3Label;
+
+      document.querySelectorAll('.app-switch-tab').forEach((btn) => {
+        const active = btn.getAttribute('data-app-tab') === currentApp;
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'app-switch-tab px-4 py-2 rounded-full bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary font-label text-label-sm transition-colors'
+          : 'app-switch-tab px-4 py-2 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors';
+      });
+    }
+
+    (function initTheme() {
+      const root = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      let saved = 'dark';
+      try { saved = localStorage.getItem('vxcoders-theme') || 'dark'; } catch (e) {}
+      if (saved === 'light') {
+        root.classList.remove('dark');
+        if (icon) icon.textContent = 'dark_mode';
+      } else {
+        root.classList.add('dark');
+        if (icon) icon.textContent = 'light_mode';
+      }
+    })();
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      const isDark = root.classList.toggle('dark');
+      if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('vxcoders-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    function setLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : 'en';
+      const dict = TRANSLATIONS[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        const active = btn.getAttribute('data-lang-btn') === currentLang;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change'
+          : 'px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change';
+      });
+      renderAppDetails();
+      try { localStorage.setItem('vxcoders-lang', currentLang); } catch (e) {}
+    }
+
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang-btn')));
+    });
+
+    document.querySelectorAll('.app-switch-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentApp = btn.getAttribute('data-app-tab');
+        renderAppDetails();
+      });
+    });
+
+    // Read ?app= from URL if navigated from Our Work
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const appParam = params.get('app');
+      if (appParam && APPS_DATA[appParam]) currentApp = appParam;
+    } catch (e) {}
+
+    try {
+      const savedLang = localStorage.getItem('vxcoders-lang');
+      if (savedLang && TRANSLATIONS[savedLang]) currentLang = savedLang;
+    } catch (e) {}
+
+    setLanguage(currentLang);
+
+    // Interactive Phone Preview Tabs
+    const previewTabs = document.querySelectorAll('.preview-tab');
+    const previewPanels = document.querySelectorAll('.preview-panel');
+    previewTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-preview');
+        previewTabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.className = active
+            ? 'preview-tab px-4 py-1.5 rounded-full bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary font-label text-label-sm'
+            : 'preview-tab px-4 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+        });
+        previewPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `preview-${target}`);
+        });
+      });
+    });
+  </script>
+
+
+</body></html>
