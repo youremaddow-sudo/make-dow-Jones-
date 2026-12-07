@@ -14,6 +14,21 @@ function isValidLang(value: string | null): value is Language {
   return value === 'en' || value === 'ar' || value === 'so' || value === 'am';
 }
 
+function getAppIdFromLocation(): AppId | null {
+  try {
+    const hash = window.location.hash || '';
+    const match = hash.match(/^#\/project\/([a-z]+)$/i);
+    if (match && isValidAppId(match[1])) {
+      return match[1];
+    }
+    const params = new URLSearchParams(window.location.search);
+    const appParam = params.get('app');
+    return isValidAppId(appParam) ? appParam : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
@@ -32,15 +47,7 @@ export default function App() {
     }
   });
 
-  const [selectedApp, setSelectedApp] = useState<AppId | null>(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const appParam = params.get('app');
-      return isValidAppId(appParam) ? appParam : null;
-    } catch {
-      return null;
-    }
-  });
+  const [selectedApp, setSelectedApp] = useState<AppId | null>(() => getAppIdFromLocation());
 
   const [selectedFormType, setSelectedFormType] = useState<'mobile' | 'website' | 'design' | 'system'>('mobile');
 
@@ -81,24 +88,29 @@ export default function App() {
     }
   }, [selectedApp, lang]);
 
-  // Listen to browser back/forward navigation
+  // Listen to browser back/forward and hash changes (GitHub Pages safe)
   useEffect(() => {
-    const handlePopState = () => {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const appParam = params.get('app');
-        setSelectedApp(isValidAppId(appParam) ? appParam : null);
-      } catch {
-        setSelectedApp(null);
-      }
+    const syncFromLocation = () => {
+      setSelectedApp(getAppIdFromLocation());
     };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncFromLocation);
+      window.removeEventListener('popstate', syncFromLocation);
+    };
   }, []);
 
   const t = TRANSLATIONS[lang];
 
   const scrollToSection = (sectionId: string) => {
+    try {
+      if (window.location.hash !== `#${sectionId}`) {
+        window.history.replaceState(null, '', `#${sectionId}`);
+      }
+    } catch {
+      // ignore history errors
+    }
     window.requestAnimationFrame(() => {
       const el = document.getElementById(sectionId);
       if (el) {
@@ -110,12 +122,9 @@ export default function App() {
   const handleOpenAppDetail = (appId: AppId) => {
     setSelectedApp(appId);
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('app', appId);
-      url.hash = '';
-      window.history.pushState({ app: appId }, '', url.toString());
+      window.location.hash = `#/project/${appId}`;
     } catch {
-      // ignore history errors
+      // ignore hash errors
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -125,10 +134,10 @@ export default function App() {
     try {
       const url = new URL(window.location.href);
       url.searchParams.delete('app');
-      url.hash = sectionId;
-      window.history.pushState({}, '', url.toString());
+      url.hash = sectionId ? `#${sectionId}` : '';
+      window.history.pushState(null, '', url.toString());
     } catch {
-      // ignore history errors
+      window.location.hash = sectionId ? `#${sectionId}` : '';
     }
     if (sectionId === 'hero') {
       window.scrollTo({ top: 0, behavior: 'smooth' });

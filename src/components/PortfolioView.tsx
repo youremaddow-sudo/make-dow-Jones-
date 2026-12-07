@@ -69,6 +69,10 @@ export function PortfolioView({
   const [formEmail, setFormEmail] = useState('');
   const [formMessage, setFormMessage] = useState('');
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submittedLinks, setSubmittedLinks] = useState<{
+    whatsappUrl: string;
+    mailtoUrl: string;
+  } | null>(null);
 
   const filterTabs: Array<{ key: ProjectCategory; label: string }> = [
     { key: 'all', label: t.filterAll },
@@ -152,8 +156,53 @@ export function PortfolioView({
     (card) => activeCategory === 'all' || card.id === activeCategory
   );
 
+  const getTypeLabel = (type: 'mobile' | 'website' | 'design' | 'system') => {
+    switch (type) {
+      case 'mobile':
+        return t.optMobile;
+      case 'website':
+        return t.optWeb;
+      case 'design':
+        return t.optDesign;
+      case 'system':
+        return t.optSystem;
+    }
+  };
+
+  const buildContactLinks = (
+    name: string,
+    phone: string,
+    email: string,
+    projectType: string,
+    message: string
+  ) => {
+    const bodyText = [
+      `New Project Request — Vxcoders`,
+      `Name: ${name || '-'}`,
+      `Phone: ${phone || '-'}`,
+      `Email: ${email || '-'}`,
+      `Project Type: ${projectType}`,
+      `Message: ${message || '-'}`,
+    ].join('\n');
+
+    const whatsappUrl = `https://wa.me/251939602794?text=${encodeURIComponent(bodyText)}`;
+    const mailtoUrl = `mailto:museyusuf611@gmail.com?subject=${encodeURIComponent(
+      `Vxcoders Project Request: ${projectType}`
+    )}&body=${encodeURIComponent(bodyText)}`;
+
+    return { whatsappUrl, mailtoUrl };
+  };
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const links = buildContactLinks(
+      formName.trim(),
+      formPhone.trim(),
+      formEmail.trim(),
+      getTypeLabel(selectedFormType),
+      formMessage.trim()
+    );
+    setSubmittedLinks(links);
     setFormSubmitted(true);
     setFormName('');
     setFormPhone('');
@@ -1149,17 +1198,61 @@ export function PortfolioView({
                 </span>
                 <span>{t.formSubmit}</span>
               </button>
+
+              <a
+                href={
+                  buildContactLinks(
+                    formName.trim(),
+                    formPhone.trim(),
+                    formEmail.trim(),
+                    getTypeLabel(selectedFormType),
+                    formMessage.trim()
+                  ).whatsappUrl
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-surface-container/70 dark:bg-dark-surface-container/65 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:border-aurora-teal/60 transition-colors"
+              >
+                <span className="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">
+                  chat
+                </span>
+                <span>WhatsApp</span>
+              </a>
             </div>
 
-            {formSubmitted && (
+            {formSubmitted && submittedLinks && (
               <div
                 role="status"
-                className="p-4 rounded-DEFAULT bg-aurora-teal/15 border border-aurora-teal/40 text-light-tertiary dark:text-dark-tertiary flex items-center gap-3"
+                className="p-4 rounded-DEFAULT bg-aurora-teal/15 border border-aurora-teal/40 text-light-tertiary dark:text-dark-tertiary flex flex-col gap-3"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                  check_circle
-                </span>
-                <span className="font-body text-body-md">{t.formSuccess}</span>
+                <div className="flex items-center gap-3">
+                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                    check_circle
+                  </span>
+                  <span className="font-body text-body-md">{t.formSuccess}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={submittedLinks.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary font-label text-label-sm hover:opacity-90 transition-opacity"
+                  >
+                    <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                      chat
+                    </span>
+                    <span>{t.ctaWhatsapp}</span>
+                  </a>
+                  <a
+                    href={submittedLinks.mailtoUrl}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/50 dark:border-dark-outline-variant/50 font-label text-label-sm hover:border-aurora-blue/60 transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                      mail
+                    </span>
+                    <span>{t.formEmail}</span>
+                  </a>
+                </div>
               </div>
             )}
           </form>

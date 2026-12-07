@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found — Vxcoders</title>
+    <meta
+      name="description"
+      content="The requested page could not be found. Return to Vxcoders Portfolio."
+    />
+    <meta name="theme-color" content="#15121B" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #15121b;
+        color: #e8dfee;
+        font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+        overflow-x: hidden;
+      }
+      .orb {
+        position: fixed;
+        border-radius: 9999px;
+        filter: blur(72px);
+        pointer-events: none;
+        z-index: -1;
+      }
+      .orb-purple {
+        top: -120px;
+        left: -80px;
+        width: 420px;
+        height: 420px;
+        background: rgba(124, 58, 237, 0.28);
+      }
+      .orb-blue {
+        bottom: -120px;
+        right: -80px;
+        width: 400px;
+        height: 400px;
+        background: rgba(14, 165, 233, 0.22);
+      }
+      .card {
+        max-width: 520px;
+        width: 100%;
+        padding: 36px;
+        border-radius: 24px;
+        background: rgba(34, 30, 40, 0.72);
+        border: 1px solid rgba(74, 68, 85, 0.55);
+        backdrop-filter: blur(20px);
+        text-align: center;
+      }
+      .code {
+        margin: 0;
+        font-family: "Afacad Flux", sans-serif;
+        font-size: 64px;
+        line-height: 1;
+        font-weight: 700;
+        background: linear-gradient(135deg, #d2bbff, #0ea5e9, #ec4899);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      h1 {
+        margin: 16px 0 8px;
+        font-family: "Afacad Flux", sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #ccc3d8;
+        line-height: 1.6;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 28px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #630ed4, #7c3aed, #006591);
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      .btn:hover {
+        opacity: 0.92;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb-purple" aria-hidden="true"></div>
+    <div class="orb orb-blue" aria-hidden="true"></div>
+    <main class="card">
+      <p class="code">404</p>
+      <h1>Page Not Found</h1>
+      <p>
+        The page you are looking for does not exist or has moved. Return to the Vxcoders portfolio
+        to explore our apps and services.
+      </p>
+      <a class="btn" href="./">Back to Vxcoders Home</a>
+    </main>
+  </body>
+</html>
